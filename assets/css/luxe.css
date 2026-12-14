@@ -935,3 +935,15 @@ html:not(.js) .desk-after details, html:not(.js) .wa-form [type="submit"], html:
 /* narrowest phones: guest counters get a full row each, and fingers get bigger targets */
 @media (max-width: 379px) { .desk .desk-form > .field:has(.stepper) { grid-column: 1 / -1; } .hero-v2 .hb-chip { padding-inline: 6px; gap: 4px; } .hero-v2 .hb-chip strong { font-size: 1.2rem; min-width: 22px; } .hero-v2 .hb-chip span { font-size: .72rem; letter-spacing: 0; } }
 @media (pointer: coarse) { .nights button, .visit .copy-address { min-height: 44px; } }
+
+/* ==================== Button outlines: see-through, still moving ==================== */
+:root { --ring: linear-gradient(135deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.18) 24%, rgba(255,255,255,0) 46%, rgba(255,255,255,.7) 68%, rgba(255,255,255,.1) 86%, rgba(255,255,255,.8) 100%); }
+:root .btn, :root .btn:hover, :root .adv-cta, :root .adv-cta:hover, :root .p-go, :root .g3d-pill, :root .g3d-pill:hover, :root .g3d-arrow, :root .g3d-arrow:hover,
+:root .chip, :root .chip:hover, :root .nights button, :root .nights button:hover, :root .hb-chip, :root .hb-chip:hover, :root .gallery.is-3d .g-explore, :root .wa-float { border-color: transparent !important; }
+/* these had a plain gold border; they get the same moving clear edge as the rest */
+:root .chip::after, :root .nights button::after, :root .hb-chip::after {
+  content: ""; display: block; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: var(--ring); background-size: 200% 100%; animation: gold-flow 5s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+@media (prefers-reduced-motion: reduce) { :root .chip::after, :root .nights button::after, :root .hb-chip::after { animation: none; } }
